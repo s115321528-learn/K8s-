@@ -111,10 +111,40 @@ Layer 可以被不同 Image 共用，因此可以：
 
 ```bash
 docker run python:3 python3 -c 'print("Hello World")'
-
+```
 這個指令會：
 
 使用 python:3 Image。
 啟動一個 Container。
 在 Container 中執行 Python。
 印出 Hello World。
+
+---
+
+## 八、建立 Flask Container
+```bash
+docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Container" \python:3 /bin/bash
+```
+參數說明：
+| 參數 | 說明 |
+|---|---|
+| `-i` | 保持標準輸入開啟 |
+| `-t` | 配置虛擬終端機 |
+| `--name` | 設定 Container 名稱 |
+| `-p 53500:5000` | 將主機 53500 Port 對應到 Container 5000 Port |
+| `--hostname` | 設定 Container 的主機名稱 |
+| `python:3` | 使用 Python 3 Image |   
+| `/bin/bash` | 啟動 Bash Shell |
+
+---
+
+## 九、建立 Python 虛擬環境
+
+進入 Container 後執行：
+```bash
+   python3 -m venv Flask
+   source Flask/bin/activate
+   pip list
+   pip install flask
+```
+建立虛擬環境的目的是隔離 Python 套件，避免套件互相影響。
