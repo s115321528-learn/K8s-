@@ -148,3 +148,9 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
    pip install flask
 ```
 建立虛擬環境的目的是隔離 Python 套件，避免套件互相影響。
+
+---
+
+## 十、建立 Flask 程式
+
+本週的 Flask 程式位於：   [index.py](week01/index.py)
