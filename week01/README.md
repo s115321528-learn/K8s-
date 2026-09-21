@@ -118,12 +118,13 @@ docker run python:3 python3 -c 'print("Hello World")'
 啟動一個 Container。
 在 Container 中執行 Python。
 印出 Hello World。
+<img width="658" height="30" alt="Helloworld" src="https://github.com/user-attachments/assets/a22428c1-7944-48b4-8dfb-f3181ba0b95d" />
 
 ---
 
 ## 八、建立 Flask Container
 ```bash
-docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Container" \python:3 /bin/bash
+docker run -it \--name="LAN_A_LANG" \-p 51528:5000 \--hostname="Solomon_Container" \python:3 /bin/bash
 ```
 參數說明：
 | 參數 | 說明 |
@@ -131,13 +132,17 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
 | `-i` | 保持標準輸入開啟 |
 | `-t` | 配置虛擬終端機 |
 | `--name` | 設定 Container 名稱 |
-| `-p 53500:5000` | 將主機 53500 Port 對應到 Container 5000 Port |
+| `-p 53500:5000` | 將主機 51528 Port 對應到 Container 5000 Port |
 | `--hostname` | 設定 Container 的主機名稱 |
 | `python:3` | 使用 Python 3 Image |   
 | `/bin/bash` | 啟動 Bash Shell |
 
-如果已經建立的話 
-  
+如果已經建立的話 就直接輸入 
+```bash
+docker exec -it LAN_A_LANG /bin/bash
+```
+<img width="556" height="35" alt="進入docker" src="https://github.com/user-attachments/assets/45b674c3-ddb7-4d2a-9aab-1cf7150224e2" />
+
 ---
 
 ## 九、建立 Python 虛擬環境
@@ -150,12 +155,14 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
    pip install flask
 ```
 建立虛擬環境的目的是隔離 Python 套件，避免套件互相影響。
+<img width="572" height="35" alt="進入虛擬主機" src="https://github.com/user-attachments/assets/1b032096-0ec4-4f56-96e2-ee4f374f06d7" />
 
 ---
 
 ## 十、建立 Flask 程式
 
 本週的 Flask 程式位於： [index.py](index.py)
+<img width="540" height="121" alt="建立index py" src="https://github.com/user-attachments/assets/9a385418-0495-4b5d-a604-c890a3de3729" />
 
 ---
 
@@ -181,7 +188,9 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
 * `flask run`
   * **作用**：正式啟動 Flask 網頁伺服器。
   * **說明**：讀取前面的設定參數開始在背景運行，等待並處理使用者的請求。
- 
+
+ <img width="730" height="160" alt="flask" src="https://github.com/user-attachments/assets/24875881-c38e-4e41-ba0d-414967d0b552" />
+
 ---
 
 ## 十二、測試 Flask
@@ -189,14 +198,18 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
 在 NCNU 內部的其他終端機執行：
 
 ```bash
-   curl http://docker2.ncnu.net:53500/
+   curl http://docker2.ncnu.net:51528/
 ```
 預期會看到類似： You've hit LAN_A_LANG_Container
+<img width="557" height="55" alt="hit" src="https://github.com/user-attachments/assets/8e8bffd2-e742-4195-b1ce-8b0bcdfdf036" />
 
-* 其中： 主機 Port 53500
+<img width="722" height="171" alt="host_respond" src="https://github.com/user-attachments/assets/39f24124-32fe-46d5-8dd7-b652c9d275e9" />
+* 其中： 主機 Port 51528
               ↓
       Container Port 5000
 
+
+----
 # 本週心得
 
 本週學習到 Docker 可以將應用程式與執行環境包裝在一起，降低環境差異。
