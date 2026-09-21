@@ -1,0 +1,113 @@
+# 第一週學習紀錄：Docker 與 Flask
+
+本週學習範圍為「K8s 微服務管理入門」投影片第 1～22 頁。
+
+## 本週學習目標
+
+- 了解單體式架構與微服務架構
+- 了解 DevOps
+- 了解 Linux Container
+- 認識 Namespace 與 Control Groups
+- 使用 Docker 執行 Python
+- 建立 Python Virtual Environment
+- 安裝 Flask
+- 建立簡單的 Flask Web Application
+- 了解 Docker Port Mapping
+- 使用 curl 測試 Flask 服務
+
+---
+
+## 一、單體式架構
+
+單體式應用程式通常以單一 OS Process 執行。
+
+其特點如下：
+
+- 整個應用程式以一個整體執行。
+- 修改其中一個功能，通常需要重新部署整個應用程式。
+- 開發團隊完成程式後，再交給維運團隊部署。
+- 硬體故障時，可能需要人工將應用程式移轉到其他伺服器。
+
+當應用程式越來越大時，單體式架構會增加部署、維護與擴充的困難。
+
+---
+
+## 二、微服務架構
+
+微服務會將大型應用程式拆分成多個較小的服務。
+
+每個微服務可以個別：
+
+- 開發
+- 部署
+- 更新
+- 擴充
+
+因此，修改某個服務時，不一定需要重新部署整個系統。
+
+---
+
+## 三、DevOps
+
+DevOps 強調開發團隊也參與應用程式的部署、管理與維護。
+
+開發團隊不只是負責撰寫程式，也需要了解：
+
+- 程式如何部署
+- 程式如何執行
+- 程式如何監控
+- 發生問題時如何處理
+
+---
+
+## 四、Linux Container
+
+Linux Container 透過以下技術隔離應用程式：
+
+### Namespace
+
+Namespace 讓每個 Process 看到自己獨立的系統環境，例如：
+
+- 檔案系統
+- Process
+- 網路介面
+- Hostname
+
+### Control Groups
+
+Control Groups，也就是 cgroups，可以限制 Process 使用的資源，例如：
+
+- CPU
+- 記憶體
+- 網路頻寬
+
+---
+
+## 五、Docker
+
+Docker 可以將應用程式、函式庫與相依套件包裝成可攜式的 Container Image。
+
+這可以降低不同電腦之間的環境差異，避免發生：
+
+> 在我的電腦上可以執行，但換到另一台電腦就不能執行。
+
+---
+
+## 六、Docker Image Layers
+
+Docker Image 是由多個 Layer 組成。
+
+Layer 可以被不同 Image 共用，因此可以：
+
+- 減少下載時間
+- 減少儲存空間
+- 重複使用相同的基礎環境
+
+當 Container 執行時，Docker 會在 Image 上方建立一個可寫入的 Layer。
+
+---
+
+## 七、執行 Python Container
+
+```bash
+docker run python:3 python3 -c 'print("Hello World")'
