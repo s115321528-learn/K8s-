@@ -111,3 +111,10 @@ Layer 可以被不同 Image 共用，因此可以：
 
 ```bash
 docker run python:3 python3 -c 'print("Hello World")'
+
+這個指令會：
+
+使用 python:3 Image。
+啟動一個 Container。
+在 Container 中執行 Python。
+印出 Hello World。
