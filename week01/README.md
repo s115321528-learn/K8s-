@@ -154,3 +154,54 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
 ## 十、建立 Flask 程式
 
 本週的 Flask 程式位於： [index.py](index.py)
+
+---
+
+## 十一、啟動 Flask
+```bash
+   flask --app index.py run --host 0.0.0.0
+```
+也可以使用：
+
+```bash
+   export FLASK_APP=index.py
+   export FLASK_RUN_HOST=0.0.0.0
+   flask run
+```
+* `export FLASK_APP=index.py`
+  * **作用**：告訴 Flask 應用程式的進入點（Entry Point）是哪個檔案。
+  * **說明**：指定 `index.py`，讓 Flask 知道執行程式時要載入這個檔案來處理網頁請求。
+
+* `export FLASK_RUN_HOST=0.0.0.0`
+  * **作用**：設定 Flask 伺服器要監聽的網路介面（IP 位址）。
+  * **說明**：預設僅允許本機連線，設定為 `0.0.0.0` 能監聽所有對外介面，在使用 Docker Container 或虛擬機時能讓外部順利連線。
+
+* `flask run`
+  * **作用**：正式啟動 Flask 網頁伺服器。
+  * **說明**：讀取前面的設定參數開始在背景運行，等待並處理使用者的請求。
+ 
+---
+
+## 十二、測試 Flask
+
+在 NCNU 內部的其他終端機執行：
+
+```bash
+   curl http://docker2.ncnu.net:53500/
+```
+預期會看到類似： You've hit LAN_A_LANG_Container
+
+* 其中： 主機 Port 53500
+              ↓
+      Container Port 5000
+
+# 本週心得
+
+本週學習到 Docker 可以將應用程式與執行環境包裝在一起，降低環境差異。
+
+透過 Flask 實作，我了解到：
+
+  Container 內的程式可以提供 Web Service。
+  Flask 預設使用 Port 5000。
+  Docker 可以透過 Port Mapping 讓外部連線。
+  0.0.0.0 可以讓服務監聽所有網路介面。
