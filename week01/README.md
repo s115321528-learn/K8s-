@@ -136,6 +136,8 @@ docker run -it \--name="LAN_A_LANG" \-p 53500:5000 \--hostname="Solomon_Containe
 | `python:3` | 使用 Python 3 Image |   
 | `/bin/bash` | 啟動 Bash Shell |
 
+如果已經建立的話 
+  
 ---
 
 ## 九、建立 Python 虛擬環境
