@@ -201,9 +201,11 @@ docker exec -it LAN_A_LANG /bin/bash
    curl http://docker2.ncnu.net:51528/
 ```
 預期會看到類似： You've hit LAN_A_LANG_Container
+
 <img width="557" height="55" alt="hit" src="https://github.com/user-attachments/assets/8e8bffd2-e742-4195-b1ce-8b0bcdfdf036" />
 
 <img width="722" height="171" alt="host_respond" src="https://github.com/user-attachments/assets/39f24124-32fe-46d5-8dd7-b652c9d275e9" />
+
 * 其中： 主機 Port 51528
               ↓
       Container Port 5000
