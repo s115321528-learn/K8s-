@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: http-demo
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27-alpine
+      command:
+        - /bin/sh
+        - -c
+        - "echo ok > /usr/share/nginx/html/health.html; exec nginx -g 'daemon off;'"
+      ports:
+        - containerPort: 80
+      livenessProbe:
+        httpGet:
+          path: /health.html
+          port: 80
+        initialDelaySeconds: 5
+        periodSeconds: 5
