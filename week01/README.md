@@ -206,6 +206,8 @@ docker exec -it LAN_A_LANG /bin/bash
 
 <img width="722" height="171" alt="host_respond" src="https://github.com/user-attachments/assets/39f24124-32fe-46d5-8dd7-b652c9d275e9" />
 
+<img width="666" height="263" alt="image" src="https://github.com/user-attachments/assets/4ffd257e-32b1-40b1-aa50-fa7f63b5e743" />
+
 * 其中： 主機 Port 51528
               ↓
       Container Port 5000
