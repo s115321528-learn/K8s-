@@ -110,7 +110,7 @@ Layer 可以被不同 Image 共用，因此可以：
 ## 七、執行 Python Container
 
 ```bash
-docker run python:3 python3 -c 'print("Hello World")'
+docker run --rm python:3 python3 -c "print('Hello'+' World')"
 ```
 這個指令會：
 
