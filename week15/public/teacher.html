@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SHOP OPS · 教師控制台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/teacher.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/teacher"><span>S</span> SHOP OPS</a>
+      <nav class="nav">
+        <a href="/">購物網站 ↗</a><a href="/ops">維運中心</a
+        ><a class="active" href="/teacher">教師控制台</a>
+      </nav>
+    </header>
+    <main class="shell">
+      <div class="eyebrow">Instructor / incident control</div>
+      <h1>製造情境，讓學生找答案。</h1>
+      <p class="muted">
+        控制台只觸發事故。修復由學生在 kubectl 完成。每次流量最多持續 15
+        分鐘，可提前停止。
+      </p>
+      <section class="card">
+        <h3>教師金鑰</h3>
+        <div class="token-row">
+          <input
+            id="token"
+            type="password"
+            autocomplete="off"
+            placeholder="貼上 start.cmd 顯示的 Teacher token"
+            aria-label="教師金鑰"
+          />
+        </div>
+        <p class="muted">
+          只保留在此頁記憶體。此為本機課堂隔離，非多人權限管理系統。
+        </p>
+      </section>
+      <div class="teacher-grid section">
+        <section class="card">
+          <span class="eyebrow">Incident 01</span>
+          <h2>商品流量暴增</h2>
+          <p>
+            12 個並行 HTTP 用戶，向商品服務持續送出請求。觀察 CPU 與 HPA 條件。
+          </p>
+          <div class="actions">
+            <button data-action="product-start">啟動商品流量</button
+            ><button class="secondary" data-action="product-stop">
+              停止流量
+            </button>
+          </div>
+        </section>
+        <section class="card">
+          <span class="eyebrow">Incident 02</span>
+          <h2>訂單資源不匹配</h2>
+          <p>
+            向訂單服務送出真實模擬訂單。比較實際使用量、Requests 與 VPA 推薦。
+          </p>
+          <div class="actions">
+            <button data-action="order-start">啟動訂單流量</button
+            ><button class="secondary" data-action="order-stop">
+              停止流量
+            </button>
+          </div>
+        </section>
+        <section class="card">
+          <span class="eyebrow">Incident 03</span>
+          <h2>活動批次排程失敗</h2>
+          <p>
+            依目前剩餘 CPU Requests 計算活動副本，使一部分 Pod 無法在第一台
+            Worker 排程。
+          </p>
+          <button data-action="capacity">建立容量事故</button>
+        </section>
+        <section class="card">
+          <span class="eyebrow">Final mission</span>
+          <h2>購物節結束</h2>
+          <p>
+            停止負載並移除活動批次。交給學生觀察自動縮減，再安全回收預備節點。
+          </p>
+          <button class="danger" data-action="end">結束購物節</button>
+        </section>
+      </div>
+      <div id="result" class="notice" role="status">等待教師操作。</div>
+      <footer class="footer">
+        <span>事故會記錄於 .runtime/incidents.jsonl</span
+        ><span>需要全班回到起點時使用 reset.cmd</span>
+      </footer>
+    </main>
+  </body>
+</html>

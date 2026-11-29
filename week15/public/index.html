@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SHOP 11.11 · 購物節</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/portal.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"><span>S</span> SHOP 11.11</a>
+      <nav class="nav">
+        <a class="active" href="/">商品選購</a><a href="/ops">維運中心 ↗</a>
+      </nav>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Everyday essentials / 11.11 collection</div>
+          <h1>讓生活，多一點喜歡。</h1>
+          <p>購物節精選好物。選一件喜歡的商品，體驗從瀏覽到送單的完整流程。</p>
+          <p class="muted">
+            CH15 教學商店 · 所有訂單皆為模擬，不涉及付款與物流
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">🎧</div>
+      </section>
+      <div class="layout">
+        <section>
+          <div class="toolbar">
+            <h2>本週精選 <span class="pill" id="count">載入中</span></h2>
+            <input
+              id="search"
+              type="search"
+              placeholder="搜尋商品…"
+              aria-label="搜尋商品"
+            />
+          </div>
+          <div id="api-state" class="status-line muted" role="status">
+            正在連線商品服務…
+          </div>
+          <div
+            id="catalog-error"
+            class="notice error hidden"
+            role="alert"
+          ></div>
+          <button id="retry" class="secondary hidden">重新載入商品</button>
+          <div id="products" class="products section"></div>
+        </section>
+        <aside class="card cart">
+          <div class="service-head">
+            <h2>購物車</h2>
+            <span class="pill" id="cart-count">0 件</span>
+          </div>
+          <div id="cart"></div>
+          <div class="total">
+            <span>合計</span><span id="total">NT$ 0</span>
+          </div>
+          <button id="checkout" class="wide" disabled>模擬送出訂單 →</button>
+          <p class="muted">
+            價格由訂單服務重新計算；不收集姓名、地址或信用卡資料。
+          </p>
+          <div
+            id="order-result"
+            class="notice hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </aside>
+      </div>
+      <footer class="footer">
+        <span>SHOP OPS / CH15 Advanced Lab</span
+        ><span>真實 HTTP API · Kubernetes 微服務 · 模擬交易</span>
+      </footer>
+    </main>
+  </body>
+</html>

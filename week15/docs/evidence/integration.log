@@ -1,0 +1,29 @@
+START baseline real customer HTTP checkout
+PASS baseline real customer HTTP checkout
+START teacher HTTP authorization and real product load
+PASS teacher HTTP authorization and real product load
+START HPA detects limit then automatically scales above 2
+PASS HPA detects limit then automatically scales above 2
+START real VPA recommendation and automatic Recreate admission
+PASS real VPA recommendation and automatic Recreate admission
+START capacity Pending / Insufficient cpu -> uncordon -> running
+PASS capacity Pending / Insufficient cpu -> uncordon -> running
+START end campaign, drain reserve and verify checkout
+PASS end campaign, drain reserve and verify checkout
+START reset twice restores baseline and preserves original context
+Resetting only namespace shop-lab; simulated orders are not persisted.
+namespace "shop-lab" deleted
+Waiting for deployment "product" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "product" rollout to finish: 1 of 2 updated replicas are available...
+deployment "product" successfully rolled out
+deployment "order" successfully rolled out
+deployment "gateway" successfully rolled out
+Baseline restored: HPA 2/2, VPA Off, loads stopped, reserve worker cordoned.
+Resetting only namespace shop-lab; simulated orders are not persisted.
+namespace "shop-lab" deleted
+Waiting for deployment "product" rollout to finish: 1 of 2 updated replicas are available...
+deployment "product" successfully rolled out
+deployment "order" successfully rolled out
+deployment "gateway" successfully rolled out
+Baseline restored: HPA 2/2, VPA Off, loads stopped, reserve worker cordoned.
+PASS reset twice restores baseline and preserves original context
