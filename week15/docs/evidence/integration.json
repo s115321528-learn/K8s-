@@ -1,0 +1,394 @@
+{
+  "startedAt": "2026-11-29T16:17:31.733Z",
+  "steps": [
+    {
+      "name": "baseline real customer HTTP checkout",
+      "status": "PASS",
+      "seconds": 7.312,
+      "evidence": {
+        "productPod": "product-7954c64df8-l7cn9",
+        "order": {
+          "items": [
+            {
+              "id": "keyboard",
+              "name": "機械鍵盤",
+              "quantity": 2,
+              "price": 2490
+            }
+          ],
+          "total": 4980,
+          "currency": "TWD",
+          "id": "7e3c9262-94fa-4515-b6a2-65da2ef51782",
+          "status": "simulated",
+          "message": "模擬訂單成功，未付款、未扣庫存",
+          "pod": "order-6b6dd45875-k7snl"
+        },
+        "errors": {}
+      }
+    },
+    {
+      "name": "teacher HTTP authorization and real product load",
+      "status": "PASS",
+      "seconds": 0.803,
+      "evidence": {
+        "action": "product-start",
+        "result": "deployment.apps/load-product scaled\n"
+      }
+    },
+    {
+      "name": "HPA detects limit then automatically scales above 2",
+      "status": "PASS",
+      "seconds": 38.894,
+      "evidence": {
+        "before": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-29T16:12:01Z",
+              "message": "recommended size matches current size",
+              "reason": "ReadyForNewScale",
+              "status": "True",
+              "type": "AbleToScale"
+            },
+            {
+              "lastTransitionTime": "2026-11-29T16:12:27Z",
+              "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+              "reason": "ValidMetricFound",
+              "status": "True",
+              "type": "ScalingActive"
+            },
+            {
+              "lastTransitionTime": "2026-11-29T16:12:27Z",
+              "message": "the desired replica count is more than the maximum replica count",
+              "reason": "TooManyReplicas",
+              "status": "True",
+              "type": "ScalingLimited"
+            }
+          ],
+          "currentMetrics": [
+            {
+              "resource": {
+                "current": {
+                  "averageUtilization": 273,
+                  "averageValue": "273m"
+                },
+                "name": "cpu"
+              },
+              "type": "Resource"
+            }
+          ],
+          "currentReplicas": 2,
+          "desiredReplicas": 2,
+          "observedGeneration": 1
+        },
+        "after": {
+          "availableReplicas": 6,
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-11-29T16:11:59Z",
+              "lastUpdateTime": "2026-11-29T16:12:09Z",
+              "message": "ReplicaSet \"product-7954c64df8\" has successfully progressed.",
+              "reason": "NewReplicaSetAvailable",
+              "status": "True",
+              "type": "Progressing"
+            },
+            {
+              "lastTransitionTime": "2026-11-29T16:18:15Z",
+              "lastUpdateTime": "2026-11-29T16:18:15Z",
+              "message": "Deployment has minimum availability.",
+              "reason": "MinimumReplicasAvailable",
+              "status": "True",
+              "type": "Available"
+            }
+          ],
+          "observedGeneration": 2,
+          "readyReplicas": 6,
+          "replicas": 6,
+          "terminatingReplicas": 0,
+          "updatedReplicas": 6
+        },
+        "load": {
+          "mode": "product",
+          "active": true,
+          "sent": 2612,
+          "failed": 0,
+          "meanMs": 113.19640541003031,
+          "p95Ms": 192.90541400000075,
+          "elapsedSeconds": 32.117,
+          "concurrency": 12,
+          "durationSeconds": 900
+        }
+      }
+    },
+    {
+      "name": "real VPA recommendation and automatic Recreate admission",
+      "status": "PASS",
+      "seconds": 83.814,
+      "evidence": {
+        "before": [
+          {
+            "uid": "38561cc5-6fd2-4c9d-a12c-4b8fc04c6243",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            }
+          },
+          {
+            "uid": "e44d3b91-28f9-41b7-bfac-7c4021ba2a59",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            }
+          }
+        ],
+        "recommendation": {
+          "containerRecommendations": [
+            {
+              "containerName": "app",
+              "lowerBound": {
+                "cpu": "100m",
+                "memory": "250Mi"
+              },
+              "target": {
+                "cpu": "163m",
+                "memory": "250Mi"
+              },
+              "uncappedTarget": {
+                "cpu": "163m",
+                "memory": "250Mi"
+              },
+              "upperBound": {
+                "cpu": "800m",
+                "memory": "256Mi"
+              }
+            }
+          ]
+        },
+        "after": [
+          {
+            "uid": "b7dc93b2-ac76-4f04-819b-dd2ce1be38aa",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "511m",
+                "memory": "250Mi"
+              }
+            }
+          },
+          {
+            "uid": "38561cc5-6fd2-4c9d-a12c-4b8fc04c6243",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "64Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "capacity Pending / Insufficient cpu -> uncordon -> running",
+      "status": "PASS",
+      "seconds": 10.073,
+      "evidence": {
+        "created": {
+          "action": "capacity",
+          "result": {
+            "plan": {
+              "request": 7269,
+              "replicas": 3,
+              "workerFreeMillicores": 14539,
+              "reserveFreeMillicores": 15700
+            },
+            "output": "deployment.apps/campaign created\n"
+          }
+        },
+        "pending": [
+          {
+            "name": "campaign-745cf54f48-4jjvk",
+            "phase": "Pending",
+            "conditions": [
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "message": "0/3 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s), 1 node(s) were unschedulable. preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.",
+                "observedGeneration": 1,
+                "reason": "Unschedulable",
+                "status": "False",
+                "type": "PodScheduled"
+              }
+            ]
+          },
+          {
+            "name": "campaign-745cf54f48-fvrmp",
+            "phase": "Running",
+            "conditions": [
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:44Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Initialized"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "ContainersReady"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:44Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodScheduled"
+              }
+            ]
+          },
+          {
+            "name": "campaign-745cf54f48-phr6w",
+            "phase": "Running",
+            "conditions": [
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Initialized"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "ContainersReady"
+              },
+              {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-11-29T16:19:44Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodScheduled"
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "name": "campaign-745cf54f48-4jjvk",
+            "node": "shop-lab-worker2",
+            "phase": "Running"
+          },
+          {
+            "name": "campaign-745cf54f48-fvrmp",
+            "node": "shop-lab-worker",
+            "phase": "Running"
+          },
+          {
+            "name": "campaign-745cf54f48-phr6w",
+            "node": "shop-lab-worker",
+            "phase": "Running"
+          }
+        ]
+      }
+    },
+    {
+      "name": "end campaign, drain reserve and verify checkout",
+      "status": "PASS",
+      "seconds": 14.498,
+      "evidence": {
+        "items": [
+          {
+            "id": "powerbank",
+            "name": "行動電源",
+            "quantity": 1,
+            "price": 790
+          }
+        ],
+        "total": 790,
+        "currency": "TWD",
+        "id": "18a1b8d4-7bdf-4819-b8aa-7ce6e8b59028",
+        "status": "simulated",
+        "message": "模擬訂單成功，未付款、未扣庫存",
+        "pod": "order-6b6dd45875-lbtzq"
+      }
+    },
+    {
+      "name": "reset twice restores baseline and preserves original context",
+      "status": "PASS",
+      "seconds": 45.418,
+      "evidence": {
+        "originalContext": "kind-ca-lab",
+        "contextAfter": "kind-ca-lab",
+        "nodes": [
+          {
+            "name": "shop-lab-control-plane",
+            "unschedulable": false
+          },
+          {
+            "name": "shop-lab-worker",
+            "unschedulable": false
+          },
+          {
+            "name": "shop-lab-worker2",
+            "unschedulable": true
+          }
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32"
+  },
+  "status": "PASS",
+  "finishedAt": "2026-11-29T16:20:53.670Z"
+}

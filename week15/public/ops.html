@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SHOP OPS · 維運中心</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/ops.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/ops"><span>S</span> SHOP OPS</a>
+      <nav class="nav">
+        <a href="/">購物網站 ↗</a><a class="active" href="/ops">維運中心</a
+        ><a href="/teacher">教師控制台</a>
+      </nav>
+    </header>
+    <main class="shell">
+      <div class="page-title">
+        <div>
+          <div class="eyebrow">Site reliability / operations center</div>
+          <h1>購物節，服務現況。</h1>
+        </div>
+        <span class="pill" id="connection">正在連線</span>
+      </div>
+      <p id="updated" class="muted">
+        資料來源：kind-shop-lab Kubernetes API · 約每 5 秒更新
+      </p>
+      <div id="error" class="notice error hidden" role="alert"></div>
+      <div class="grid3">
+        <section class="card">
+          <div class="service-head">
+            <h3>01 / 商品服務</h3>
+            <span class="pill">HPA</span>
+          </div>
+          <div class="metric" id="product-ready">—</div>
+          <div class="muted">Ready / Desired replicas</div>
+          <div class="facts" id="hpa-facts"></div>
+          <div class="load" id="product-load"></div>
+          <svg
+            class="trend"
+            id="product-trend"
+            viewBox="0 0 300 36"
+            aria-label="負載回應時間趨勢"
+          ></svg>
+        </section>
+        <section class="card">
+          <div class="service-head">
+            <h3>02 / 訂單服務</h3>
+            <span class="pill">VPA</span>
+          </div>
+          <div class="metric" id="order-ready">—</div>
+          <div class="muted">Ready / Desired replicas</div>
+          <div class="facts" id="vpa-facts"></div>
+          <div class="load" id="order-load"></div>
+          <svg
+            class="trend"
+            id="order-trend"
+            viewBox="0 0 300 36"
+            aria-label="負載回應時間趨勢"
+          ></svg>
+        </section>
+        <section class="card">
+          <div class="service-head">
+            <h3>03 / 排程容量</h3>
+            <span class="pill warn">CA 模擬</span>
+          </div>
+          <div class="metric" id="pending">—</div>
+          <div class="muted">Pending Pods</div>
+          <div class="facts" id="capacity-facts"></div>
+          <p class="muted">
+            節點已預先建立。透過 cordon / uncordon
+            模擬容量回收與加入；未執行雲端 CA。
+          </p>
+        </section>
+      </div>
+      <section class="card section">
+        <div class="toolbar">
+          <h2>叢集節點</h2>
+          <span class="muted"
+            >CPU Requests / Allocatable，並非即時 CPU 使用量</span
+          >
+        </div>
+        <div class="nodes" id="nodes"></div>
+      </section>
+      <section class="card section">
+        <div class="toolbar">
+          <h2>工作負載</h2>
+          <span class="muted">真實 Pod 資源與 Metrics Server 使用量</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pod</th>
+                <th>Phase / Ready</th>
+                <th>CPU usage</th>
+                <th>CPU request</th>
+                <th>Memory request</th>
+                <th>Restart</th>
+                <th>Node</th>
+              </tr>
+            </thead>
+            <tbody id="pods"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card section">
+        <h2>最近事件</h2>
+        <div id="events" class="events"></div>
+      </section>
+      <footer class="footer">
+        <span>先觀察，再診斷，再修復，再驗證。</span
+        ><span>本頁不提供一鍵修復 · 使用 k.cmd / kubectl</span>
+      </footer>
+    </main>
+  </body>
+</html>
